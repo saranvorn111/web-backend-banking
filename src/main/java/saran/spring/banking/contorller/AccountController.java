@@ -1,5 +1,6 @@
 package saran.spring.banking.contorller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import saran.spring.banking.dto.AccountRequest;
@@ -20,7 +21,7 @@ public class AccountController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AccountResponse createAccount(@RequestBody AccountRequest request) {
+    public AccountResponse createAccount(@Valid @RequestBody AccountRequest request) {
         return accountService.saveAccount(request);
     }
 

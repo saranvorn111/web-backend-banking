@@ -8,9 +8,9 @@ import java.util.Optional;
 public interface AccountRepository extends JpaRepository<Account, Integer> {
 
     Optional<Account> findById(Integer id);
+    boolean existsByAccountName(String accountName);
 
-
-
+    boolean existsByAccountNameAndIdNot(String accountName, Integer id);
 
 
 }
