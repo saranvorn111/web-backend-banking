@@ -12,4 +12,5 @@ public record AccountRequest(
         @NotNull(message = "Balance can not null")
         BigDecimal balance
 ) {
+
 }
