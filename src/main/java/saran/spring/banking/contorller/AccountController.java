@@ -1,13 +1,13 @@
 package saran.spring.banking.contorller;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import saran.spring.banking.dto.AccountRequest;
 import saran.spring.banking.dto.AccountResponse;
-import saran.spring.banking.entity.Account;
 import saran.spring.banking.service.AccountService;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/accounts")
@@ -20,8 +20,9 @@ public class AccountController {
     }
 
     @PostMapping
-    public AccountResponse crateAccount(@RequestBody AccountRequest accountRequest) {
-        return accountService.saveAccount(accountRequest);
+    @ResponseStatus(HttpStatus.CREATED)
+    public AccountResponse createAccount(@Valid @RequestBody AccountRequest request) {
+        return accountService.saveAccount(request);
     }
 
     @GetMapping
@@ -35,17 +36,14 @@ public class AccountController {
     }
 
     @PutMapping("/{id}")
-    public AccountResponse updatedAccount(@PathVariable Integer id, @RequestBody AccountRequest account){
-       return accountService.updatedAccount(id, account);
+    public AccountResponse updatedAccount(@PathVariable Integer id, @RequestBody AccountRequest request) {
+        return accountService.updatedAccount(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public String deletedAccount(@PathVariable Integer id){
+    public String deletedAccount(@PathVariable Integer id) {
         accountService.deletedAccount(id);
         return "Deleted success";
     }
-
-
-
 
 }
