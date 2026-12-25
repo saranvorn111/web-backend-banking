@@ -13,3 +13,11 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+app:
+  jwt:
+    # HS256 needs at least 32 characters. Override in Docker with APP_JWT_SECRET.
+    secret: ${APP_JWT_SECRET:change-me-to-a-long-random-secret-at-least-32-chars}
+    # 1 hour
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:3600000}
+
